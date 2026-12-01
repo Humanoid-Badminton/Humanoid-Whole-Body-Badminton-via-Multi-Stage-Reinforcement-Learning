@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Primary Meta -->
-  <title>Humanoid Badminton</title>
+  <title>Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum</title>
   <meta name="description" content="Project page for our humanoid badminton work.">
   <meta name="keywords" content="robotics, humanoid, reinforcement learning">
   <meta name="author" content="Chenhao Liu">
 
   <!-- Open Graph -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Humanoid Whole-Body Badminton via Multi-Stage Reinforcement Learning">
+  <meta property="og:title" content="Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum">
   <meta property="og:description" content="Project page for our humanoid badminton work.">
   <meta property="og:image" content="image/teaser.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Project Title">
+  <meta name="twitter:title" content="Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum">
   <meta name="twitter:description" content="Project page for our humanoid badminton work.">
   <meta name="twitter:image" content="image/teaser.png">
 
@@ -35,6 +35,40 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   </noscript>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Results: responsive academic figures and tables -->
+  <style>
+    #results { background: #fff; }
+    #results .results-container { max-width: 1060px; margin: 0 auto; }
+    #results .results-group { max-width: 100%; margin: 2.5rem auto 0; }
+    #results .results-group:first-of-type { margin-top: 1.75rem; }
+    #results .results-group + .results-group {
+      border-top: 1px solid #e5e7eb; padding-top: 2.5rem;
+    }
+    #results .result-item { margin: 1.6rem auto 2.4rem; max-width: 800px; }
+    #results .result-item:last-child { margin-bottom: 0; }
+    #results .result-item.is-wide { max-width: 1060px; }
+    #results .result-item.is-narrow { max-width: 690px; }
+    #results .result-item h4 { margin-bottom: .9rem; }
+    #results .result-figure { margin: 0; }
+    #results .result-image {
+      display: block; width: 100%; height: auto; margin: 0 auto;
+      border-radius: 6px;
+    }
+    #results .result-table-scroll { max-width: 100%; overflow-x: auto; }
+    #results .result-table-scroll .result-image { min-width: 920px; }
+    #results .result-caption {
+      color: #4a4a4a; font-size: 1rem; line-height: 1.65;
+      text-align: left; margin-top: .85rem;
+    }
+    #results .result-caption strong { color: #242424; }
+    @media screen and (max-width: 768px) {
+      #results .results-group { margin-top: 1.75rem; }
+      #results .results-group + .results-group { padding-top: 1.75rem; }
+      #results .result-item { margin-top: 1.25rem; margin-bottom: 2rem; }
+      #results .result-caption { font-size: .95rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -47,22 +81,27 @@
           <div class="columns is-centered">
             <div class="column has-text-centered">
 
-              <h1 class="title is-1 publication-title">Humanoid Whole-Body Badminton via Multi-Stage Reinforcement Learning</h1>
+              <h1 class="title is-1 publication-title">Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum</h1>
 
               <div class="is-size-5 publication-authors">
                 <span class="author-block">Chenhao Liu</span>,
                 <span class="author-block">Leyun Jiang</span>,
+                <span class="author-block">Ningyuan Tian</span>,
                 <span class="author-block">Yibo Wang</span>,
+                <span class="author-block">Jincheng Fu</span>,
                 <span class="author-block">Kairan Yao</span>,
-                <span class="author-block">Jinchen Fu</span>,
                 <span class="author-block">Xiaoyu Ren</span>
               </div>
 
               <div class="is-size-5 publication-authors" style="display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap;">
-                <span class="author-block">Beijing Phybot Technology Co., Ltd</span>
-                <!-- 公司 Logo：如你的文件是 SVG/JPG，请把扩展名对应改掉 -->
+                <span class="author-block">Phybot Technology Co., Ltd</span>
                 <img src="image/phybot_logo.png" alt="Phybot Logo" style="height:28px;vertical-align:middle;">
+                <img src="image/humanoids_logo.png" alt="IEEE-RAS Humanoids 2026 Logo" style="height:36px;width:auto;object-fit:contain;vertical-align:middle;">
               </div>
+
+              <p class="is-size-5" style="margin-top:0.65rem;font-weight:600;">
+                Accepted for presentation at the 25th IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026).
+              </p>
 
               <div class="publication-links" style="margin-top:0.75rem;">
                 <!-- arXiv button -->
@@ -76,7 +115,7 @@
                 <span class="link-block">
                   <a href="https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/" target="_blank" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
+                    <span>Code (coming soon)</span>
                   </a>
                 </span>
               </div>
@@ -112,7 +151,7 @@
             <h2 class="title is-3">Abstract</h2>
             <div class="content has-text-justified">
               <p>
-                Humanoid robots have demonstrated strong capabilities for interacting with static scenes across locomotion and manipulation, yet dynamic real-world interactions remain challenging. As a step toward fast-moving object interactions, we present a reinforcement-learning training pipeline that yields a unified whole-body controller for humanoid badminton, coordinating footwork and striking without motion priors or expert demonstrations. Training follows a three-stage curriculum—footwork acquisition, precision-guided swing generation, and task-focused refinement—so legs and arms jointly serve the hitting objective. For deployment, we use an Extended Kalman Filter (EKF) to estimate and predict shuttlecock trajectories for target striking, and also develop a prediction-free variant that removes the EKF and explicit prediction. We validate the framework with five sets of experiments in simulation and on hardware. In simulation, two robots sustain a rally of 21 consecutive hits. In real-world tests with both machine-fed shuttles and human-robot rallies, the robot achieves outgoing shuttle speeds up to 19.1~m/s with a mean return landing distance of 4~m. Moreover, the prediction-free variant attains comparable performance to the EKF-based target-known policy. Overall, our approach enables dynamic yet precise goal striking in humanoid badminton and suggests a path toward more dynamics-critical whole-body interaction tasks.
+                Humanoid robots have demonstrated strong capabilities for interacting with static scenes across locomotion and manipulation, yet dynamic real-world interactions remain challenging. As a step toward fast-moving object interactions, we present an RL training pipeline that yields a unified whole-body controller for humanoid badminton, coordinating footwork and striking without motion priors or expert demonstrations. In badminton, locomotion and striking are tightly coupled, making the final hitting objective difficult to optimize directly due to sparse rewards and conflicting gradients. We address this with an annealed curriculum that first stabilizes learning through auxiliary locomotion objectives, then progressively removes them to focus optimization on the final hitting objective. For deployment, we use an Extended Kalman Filter (EKF) to estimate and predict shuttlecock trajectories for target striking, and also develop a prediction-free variant that removes the EKF and explicit prediction. We validate the framework in simulation and on hardware. In simulation, two robots sustain a rally of 21 consecutive hits. In real-world tests with both machine-fed shuttles and human-robot rallies, the robot achieves outgoing shuttle speeds up to 19.1 m/s. Moreover, the prediction-free variant attains comparable performance to the EKF-based policy. Overall, our approach enables dynamic yet precise goal striking in humanoid badminton and suggests a path toward more dynamics-critical whole-body interaction tasks.
               </p>
             </div>
           </div>
@@ -130,6 +169,54 @@
               <img src="image/network.png" alt="Network architecture diagram" style="border-radius:8px;">
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section" aria-labelledby="results-heading">
+      <div class="container results-container">
+        <h2 id="results-heading" class="title is-3 has-text-centered">Results</h2>
+        <div class="results-group">
+          <h3 class="title is-4 has-text-centered">Simulation Experiments</h3>
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Multi-Rally Play in Simulation</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/simulation_rally.webp" alt="Simulated humanoids on a reduced-size badminton court, with visualizations of prediction-free and target-known policies." width="1156" height="999" loading="lazy" decoding="async">
+                <figcaption class="result-caption">Two identical humanoids sustain up to <strong>21 consecutive returns</strong> on a reduced-size badminton court, demonstrating long-horizon repositioning, striking, and posture recovery. Panels (b) and (c) illustrate the prediction-free and target-known policies, respectively.</figcaption>
+              </figure>
+            </article>
+
+            <article class="result-item is-wide">
+              <h4 class="title is-5 has-text-centered">Simulation Performance and Ablation Studies</h4>
+              <p class="result-caption" style="max-width:800px;margin:0 auto 1.5rem;">The full annealed curriculum achieves a <strong>94.0% hitting success rate</strong> with an effective racket speed of 4.52 m/s. Removing the initial footwork acquisition stage (S1) prevents successful hitting under the original training settings, while reducing the entropy coefficient recovers a success rate of 61.0%. The final refinement stage (S3) reduces joint acceleration, power consumption, and joint torque by 23.8%, 27.1%, and 13.8%, respectively. The prediction-free variant achieves a 73.0% success rate under moderately varying aerodynamic parameters.</p>
+              <figure class="result-figure" style="max-width:690px;margin:0 auto 1.5rem;">
+                <img class="result-image" src="image/evaluation_metrics.webp" alt="Definitions of the seven evaluation metrics for hitting performance and joint regularization." width="836" height="309" loading="lazy" decoding="async">
+              </figure>
+              <figure class="result-figure">
+                <div class="result-table-scroll" tabindex="0" role="region" aria-label="Simulation results table; scroll horizontally on narrow screens">
+                  <img class="result-image" src="image/simulation_results.webp" alt="Quantitative simulation results for the full method, curriculum ablations, and prediction-free variant." width="1481" height="381" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </article>
+        </div>
+        <div class="results-group">
+          <h3 class="title is-4 has-text-centered">Real-World Experiments</h3>
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Swinging Motion Precision</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/swing_precision.webp" alt="Racket position error at the scheduled hitting time across 71 swing trials per policy, comparing prediction-free and target-known policies." width="998" height="567" loading="lazy" decoding="async">
+                <figcaption class="result-caption">In 71 swing trials per policy without shuttle contact, targets were sampled from generated shuttle trajectories. The target-known policy achieves a mean racket position error of <strong>2.46 cm</strong>, compared with <strong>6.71 cm</strong> for the prediction-free policy. Racket speeds at the scheduled hitting time are typically 5–8 m/s, demonstrating precise and dynamic racket control.</figcaption>
+              </figure>
+            </article>
+
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Real-World Shuttle Hitting</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/real_world_hitting.webp" alt="Machine-fed shuttlecock evaluation setup and robot hitting poses at opposite boundaries of the interception region." width="2048" height="1785" loading="lazy" decoding="async">
+                <figcaption class="result-caption">In 46 machine-fed trials per policy, the target-known policy achieves <strong>91.3% valid returns</strong> (42/46) and a peak outgoing shuttle speed of <strong>19.1 m/s</strong>. The prediction-free policy achieves 71.7% valid returns (33/46) and a peak speed of 18.1 m/s. The images show the experimental setup and hitting postures at opposite boundaries of the tested interception region.</figcaption>
+              </figure>
+            </article>
         </div>
       </div>
     </section>
@@ -163,8 +250,8 @@
         <h2 class="title is-3 has-text-centered">BibTeX</h2>
         <div class="content">
           <pre style="font-size:0.9rem; background:#b4b4b4; padding:1rem; border-radius:8px; overflow-x:auto;"><code>@article{liu2025humanoid,
-  title={Humanoid Whole-Body Badminton via Multi-Stage Reinforcement Learning},
-  author={Liu, Chenhao and Jiang, Leyun and Wang, Yibo and Yao, Kairan and Fu, Jinchen and Ren, Xiaoyu},
+  title={Humanoid whole-body badminton via an annealed reinforcement learning curriculum},
+  author={Liu, C and Jiang, L and Tian, N and Wang, Y and Fu, J and Yao, K and Ren, X},
   journal={arXiv preprint arXiv:2511.11218},
   year={2025}
 }</code></pre>
