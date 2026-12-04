@@ -3,282 +3,294 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta -->
   <title>Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum</title>
-  <meta name="description" content="Humanoid whole-body badminton with an annealed reinforcement learning curriculum, validated in simulation and on real hardware.">
-  <meta name="keywords" content="robotics, humanoid, badminton, reinforcement learning, whole-body control">
+  <meta name="description" content="Project page for our humanoid badminton work.">
+  <meta name="keywords" content="robotics, humanoid, reinforcement learning">
   <meta name="author" content="Chenhao Liu">
+
+  <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum">
-  <meta property="og:description" content="Humanoid whole-body badminton with an annealed reinforcement learning curriculum, validated in simulation and on real hardware.">
+  <meta property="og:description" content="Project page for our humanoid badminton work.">
   <meta property="og:image" content="image/teaser.png">
+
+  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum">
-  <meta name="twitter:description" content="Humanoid whole-body badminton with an annealed reinforcement learning curriculum.">
+  <meta name="twitter:description" content="Project page for our humanoid badminton work.">
   <meta name="twitter:image" content="image/teaser.png">
+
+  <!-- Keep original template styles -->
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="apple-touch-icon" href="static/images/favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Results: responsive academic figures and tables -->
   <style>
-:root {
-  color-scheme: light;
-  --ink: #17212e; --muted: #526070; --faint: #647182;
-  --accent: #176369; --line: #dfe5e8; --soft: #f5f7f8;
-  --width: 1160px; --nav-height: 66px; --media-radius: 14px;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-  font-synthesis: none;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
-body { margin: 0; color: var(--ink); background: #fff; font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
-a { color: var(--accent); text-decoration: none; }
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #268d95; outline-offset: 4px; }
-img, video { display: block; max-width: 100%; }
-img { height: auto; border-radius: var(--media-radius); }
-figure, p, h1, h2, h3, h4 { margin: 0; }
-.wrap { width: min(var(--width), calc(100% - 80px)); margin-inline: auto; }
-.skip-link { position: absolute; left: 16px; top: -100px; z-index: 20; background: white; padding: 10px 18px; border: 1px solid var(--line); }
-.skip-link:focus { top: 10px; }
-.site-nav { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.96); backdrop-filter: blur(12px); }
-.nav-inner { min-height: var(--nav-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.nav-brand { font-size: 14px; font-weight: 750; letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }
-.nav-links { display: flex; align-items: center; gap: clamp(14px,2.5vw,30px); }
-.nav-links a { font-size: 13px; font-weight: 550; color: var(--muted); white-space: nowrap; }
-.nav-links a:hover, .nav-brand:hover { color: var(--accent); }
-.nav-links .nav-paper { border: 1px solid var(--line); border-radius: 6px; padding: 5px 13px; color: var(--ink); }
-.hero { padding: 74px 0 39px; text-align: center; }
-.hero h1 { max-width: 1120px; margin: 0 auto; font-size: clamp(32px,4.35vw,53px); font-weight: 730; line-height: 1.16; letter-spacing: -.046em; text-wrap: balance; }
-.authors { max-width: 1050px; margin: 24px auto 0; font-size: clamp(15px,1.6vw,18px); line-height: 1.8; font-weight: 500; color: #384657; }
-.authors span { display: inline-block; white-space: nowrap; }
-.affiliation { display: flex; align-items: center; justify-content: center; gap: 13px; flex-wrap: wrap; margin: 12px auto 0; color: var(--muted); font-size: 15px; }
-.phybot-logo { border-radius: 4px; width: auto; height: 31px; max-width: 170px; object-fit: contain; }
-.acceptance { display: flex; align-items: center; justify-content: center; gap: 17px; width: fit-content; max-width: min(100%, 810px); margin: 24px auto 0; padding: 14px 21px; border: 1px solid #d9e4e5; border-radius: 9px; background: #f7faf9; text-align: left; }
-.conference-logo { border-radius: 4px; height: 64px; width: auto; max-width: 220px; object-fit: contain; flex-shrink: 0; }
-.acceptance p { font-size: 14px; color: #31535a; font-weight: 550; line-height: 1.5; }
-.actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-.action { display: inline-flex; justify-content: center; align-items: center; gap: 9px; min-height: 44px; padding: 8px 19px; border: 1px solid #23333d; border-radius: 7px; font-size: 14px; font-weight: 600; line-height: 1.4; transition: background .18s, border-color .18s; }
-.action-primary { color: #fff; background: #23333d; }
-.action-primary:hover { background: var(--accent); border-color: var(--accent); }
-.action-pending { color: var(--muted); background: #fff; border-color: var(--line); cursor: default; }
-.action svg { width: 18px; height: 18px; flex: none; }
-.feature-video { padding: 0 0 54px; }
-.video-label { font-size: 12px; font-weight: 650; color: var(--faint); letter-spacing: .13em; text-transform: uppercase; text-align: left; margin-bottom: 12px; }
-.video-frame { border-radius: var(--media-radius); overflow: hidden; background: #151c22; border: 1px solid #d9dfe3; }
-.video-frame video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
-.highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 30px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.highlight { padding: 20px 16px 21px; text-align: center; }
-.highlight + .highlight { border-left: 1px solid var(--line); }
-.highlight strong { display: block; color: var(--ink); font-size: clamp(26px,3vw,39px); line-height: 1.12; font-weight: 690; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
-.highlight strong small { font-size: .54em; font-weight: 600; letter-spacing: -.015em; }
-.highlight span { display: block; margin-top: 6px; color: var(--faint); font-size: 13px; line-height: 1.45; }
-.section { padding: 68px 0; border-top: 1px solid var(--line); }
-.section-soft { background: var(--soft); }
-.section-heading { display: flex; align-items: baseline; gap: 17px; margin-bottom: 28px; }
-.section-index { flex: none; font-size: 12px; font-weight: 650; letter-spacing: .12em; color: var(--accent); font-variant-numeric: tabular-nums; }
-.section h2 { font-size: clamp(28px,3.2vw,38px); line-height: 1.2; letter-spacing: -.035em; font-weight: 700; }
-.abstract-grid { display: grid; grid-template-columns: minmax(155px, .85fr) minmax(0,3.15fr); gap: 42px; }
-.abstract-grid .section-heading { display: block; margin: 0; }
-.abstract-grid .section-index { display: block; margin-bottom: 10px; }
-.abstract-copy { font-size: 16.5px; line-height: 1.9; color: #384657; max-width: 900px; text-align: left; }
-.method-figure { padding: clamp(12px,2.2vw,26px); background: white; border: 1px solid var(--line); border-radius: var(--media-radius); overflow: hidden; }
-.method-figure img { width: 100%; border-radius: var(--media-radius); }
-.result-group + .result-group { margin-top: 52px; border-top: 1px solid var(--line); padding-top: 35px; }
-.group-title { font-size: 15px; letter-spacing: .075em; font-weight: 650; text-transform: uppercase; color: var(--accent); margin: 0 0 25px; }
-.result-split { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); align-items: center; gap: clamp(25px,4vw,56px); }
-.result-split + .result-split { margin-top: 36px; }
-.result-figure { min-width: 0; margin: 0; }
-.result-figure.rally-figure { width: 88%; justify-self: center; align-self: center; border-radius: 20px; overflow: hidden; }
-.result-figure.rally-figure > img { display: block; width: 100%; height: auto; border-radius: 0; }
-.result-image { width: 100%; height: auto; border-radius: var(--media-radius); }
-.result-copy h4, .result-wide h4 { font-size: clamp(22px,2.45vw,29px); font-weight: 680; line-height: 1.3; letter-spacing: -.033em; margin-bottom: 13px; text-wrap: balance; }
-.result-copy p, .result-wide p { color: var(--muted); font-size: 16px; line-height: 1.8; }
-.result-copy p strong, .result-wide p strong { color: var(--ink); font-weight: 650; }
-.result-wide { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 33px; }
-.result-wide > p { max-width: 970px; }
-.table-stack { display: grid; gap: 20px; margin-top: 24px; }
-.table-panel { border: 1px solid var(--line); background: #fff; border-radius: var(--media-radius); padding: clamp(12px,2vw,24px); min-width: 0; }
-.metric-panel { width: min(100%, 520px); justify-self: center; padding: clamp(10px,1.4vw,16px); }
-.table-panel .result-image { border-radius: 8px; }
-.table-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
-.table-scroll img { width: 100%; min-width: 960px; }
-.video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; align-items: start; }
-.video-grid .video-frame { border-radius: var(--media-radius); overflow: hidden; background: transparent; }
-.video-grid .video-frame video { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; object-position: center; border-radius: var(--media-radius); }
-.video-grid figcaption { font-size: 15px; font-weight: 550; color: var(--muted); padding-top: 11px; }
-.bib-card { border: 1px solid var(--line); border-radius: 10px; background: #f7f9fa; overflow: hidden; }
-.bib-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 11px 17px; border-bottom: 1px solid var(--line); color: var(--faint); font-size: 12px; font-weight: 600; }
-.copy-button { appearance: none; font: inherit; color: var(--accent); background: #fff; border: 1px solid #d5dee1; padding: 5px 12px; border-radius: 5px; cursor: pointer; }
-.copy-button:hover { background: #edf4f3; }
-pre { margin: 0; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13.5px/1.8 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace; color: #344354; }
-.footer { padding: 24px 0 34px; border-top: 1px solid var(--line); font-size: 13px; color: var(--faint); }
-.footer .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.footer a { font-weight: 600; }
-@media (max-width: 850px) {
-  .wrap { width: calc(100% - 48px); }
-  .nav-links { gap: 15px; }
-  .hero { padding-top: 53px; }
-  .section { padding: 50px 0; }
-  .abstract-grid { grid-template-columns: 1fr; gap: 18px; }
-  .abstract-grid .section-heading { display: flex; }
-  .abstract-grid .section-index { margin: 0; }
-  .result-split { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 26px; }
-  .result-copy p, .result-wide p { font-size: 15px; }
-}
-@media (max-width: 620px) {
-  html { scroll-padding-top: 78px; }
-  .wrap { width: calc(100% - 32px); }
-  .nav-inner { min-height: 56px; flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 0 8px; }
-  .nav-brand { font-size: 13px; }
-  .nav-links { width: 100%; justify-content: space-between; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { font-size: 12px; }
-  .nav-links .nav-paper { padding: 0; border: 0; }
-  .hero { padding: 38px 0 27px; }
-  .hero h1 { font-size: clamp(29px,7.4vw,39px); letter-spacing: -.035em; }
-  .authors { margin-top: 17px; font-size: 14px; }
-  .affiliation { font-size: 13px; gap: 9px; }
-  .phybot-logo { height: 25px; }
-  .acceptance { padding: 12px; gap: 12px; margin-top: 18px; }
-  .conference-logo { height: auto; width: 116px; max-height: 65px; }
-  .acceptance p { font-size: 12px; }
-  .actions { margin-top: 18px; }
-  .action { font-size: 13px; padding: 8px 13px; min-height: 42px; }
-  .feature-video { padding-bottom: 36px; }
-  :root { --media-radius: 11px; }
-  .highlights { margin-top: 20px; }
-  .highlight { padding: 15px 5px; }
-  .highlight strong { font-size: 25px; }
-  .highlight span { font-size: 11px; }
-  .section { padding: 38px 0; }
-  .section-heading { gap: 11px; margin-bottom: 20px; }
-  .abstract-copy { font-size: 15px; line-height: 1.8; }
-  .result-split { grid-template-columns: 1fr; gap: 17px; }
-  .result-split + .result-split { margin-top: 32px; }
-  .result-copy h4, .result-wide h4 { font-size: 22px; margin-bottom: 9px; }
-  .group-title { font-size: 13px; margin-bottom: 18px; }
-  .result-wide { margin-top: 29px; padding-top: 25px; }
-  .result-group + .result-group { margin-top: 36px; padding-top: 28px; }
-  .table-stack { gap: 12px; }
-  .video-grid { grid-template-columns: 1fr; gap: 20px; }
-  .footer .wrap { font-size: 12px; }
-  pre { padding: 14px; font-size: 12px; }
-}
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
-</style>
+    #results { background: #fff; }
+    #results .results-container { max-width: 1060px; margin: 0 auto; }
+    #results .results-group { max-width: 100%; margin: 2.5rem auto 0; }
+    #results .results-group:first-of-type { margin-top: 1.75rem; }
+    #results .results-group + .results-group {
+      border-top: 1px solid #e5e7eb; padding-top: 2.5rem;
+    }
+    #results .result-item { margin: 1.6rem auto 2.4rem; max-width: 800px; }
+    #results .result-item:last-child { margin-bottom: 0; }
+    #results .result-item.is-wide { max-width: 1060px; }
+    #results .result-item.is-narrow { max-width: 690px; }
+    #results .result-item h4 { margin-bottom: .9rem; }
+    #results .result-figure { margin: 0; }
+    #results .result-image {
+      display: block; width: 100%; height: auto; margin: 0 auto;
+      border-radius: 6px;
+    }
+    #results .result-table-scroll { max-width: 100%; overflow-x: auto; }
+    #results .result-table-scroll .result-image { min-width: 920px; }
+    #results .result-caption {
+      color: #4a4a4a; font-size: 1rem; line-height: 1.65;
+      text-align: left; margin-top: .85rem;
+    }
+    #results .result-caption strong { color: #242424; }
+    @media screen and (max-width: 768px) {
+      #results .results-group { margin-top: 1.75rem; }
+      #results .results-group + .results-group { padding-top: 1.75rem; }
+      #results .result-item { margin-top: 1.25rem; margin-bottom: 2rem; }
+      #results .result-caption { font-size: .95rem; }
+    }
+    /* Conference presentations: shared, compact academic-style box */
+    .conference-presentations {
+      max-width: 800px; margin: 1rem auto 0; padding: 0 1.15rem;
+      border: 1px solid #e0e4e9; border-radius: 10px; background: #fafbfc;
+      color: #363636; text-align: left;
+    }
+    .conference-row {
+      display: grid; grid-template-columns: 110px minmax(0, 1fr);
+      align-items: center; gap: 1rem; padding: .9rem 0;
+      font-size: 1.05rem; font-weight: 600; line-height: 1.45;
+    }
+    .conference-row + .conference-row { border-top: 1px solid #e5e7eb; }
+    .conference-logo { display: flex; justify-content: center; align-items: center; }
+    .conference-logo img { display: block; max-width: 100%; max-height: 62px; width: auto; height: auto; object-fit: contain; }
+    .conference-row p { margin: 0; }
+    .conference-links { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-top: .35rem; font-size: .9rem; font-weight: 500; }
+    .conference-links a { color: #3273dc; }
+    .conference-links a:hover { text-decoration: underline; }
+    @media screen and (max-width: 600px) {
+      .conference-presentations { padding: 0 .8rem; }
+      .conference-row { grid-template-columns: 74px minmax(0, 1fr); gap: .75rem; font-size: .95rem; }
+      .conference-logo img { max-height: 52px; }
+      .conference-links { font-size: .85rem; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="site-nav">
-    <nav class="wrap nav-inner" aria-label="Main navigation">
-      <a class="nav-brand" href="#top">Humanoid Badminton</a>
-      <div class="nav-links">
-        <a href="#abstract">Abstract</a>
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#videos">Videos</a>
-        <a class="nav-paper" href="https://arxiv.org/abs/2511.11218" target="_blank" rel="noopener noreferrer">Paper &#8599;</a>
-      </div>
-    </nav>
-  </header>
+
   <main id="main-content">
-    <section class="hero" id="top" aria-labelledby="project-title">
-      <div class="wrap">
-        <h1 id="project-title">Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum</h1>
-        <p class="authors"><span>Chenhao Liu,</span>
-          <span>Leyun Jiang,</span>
-          <span>Ningyuan Tian,</span>
-          <span>Yibo Wang,</span>
-          <span>Jincheng Fu,</span>
-          <span>Kairan Yao,</span>
-          <span>Xiaoyu Ren</span></p>
-        <div class="affiliation">
-          <img class="phybot-logo" src="image/phybot_logo.png" alt="Phybot Logo">
-          <span>Phybot Technology Co., Ltd</span>
-        </div>
-        <div class="acceptance">
-          <img class="conference-logo" src="image/humanoids_logo.png" alt="IEEE-RAS Humanoids 2026 Logo">
-          <p>Accepted for presentation at the 25th IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026).</p>
-        </div>
-        <div class="actions">
-          <a class="action action-primary" href="https://arxiv.org/abs/2511.11218" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h4M9 12h6M9 16h6"/></svg> arXiv
-          </a>
-          <span class="action action-pending" aria-label="Code coming soon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1 .1 1.87 1.04 3.25.4.1-.73.39-1.23.71-1.51-2.5-.29-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15A10.7 10.7 0 0 1 12 5.63c.96 0 1.92.13 2.82.38 2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.23 2.7.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.64c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> Code (coming soon)
-          </span>
-        </div>
-      </div>
-    </section>
-    <section class="feature-video" aria-labelledby="demo-label">
-      <div class="wrap">
-        <h2 class="video-label" id="demo-label">Project video</h2>
-        <div class="video-frame"><video controls playsinline preload="none" poster="image/teaser.png"><source src="video/demo.mp4" type="video/mp4">Your browser does not support the video tag.</video></div>
-        <div class="highlights" aria-label="Key experimental results">
-          <div class="highlight"><strong>21</strong><span>Consecutive returns in simulation</span></div>
-          <div class="highlight"><strong>91.3<small>%</small></strong><span>Valid returns on hardware</span></div>
-          <div class="highlight"><strong>19.1 <small>m/s</small></strong><span>Peak outgoing shuttle speed</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="section section-soft" id="abstract" aria-labelledby="abstract-heading">
-      <div class="wrap abstract-grid">
-        <div class="section-heading"><span class="section-index" aria-hidden="true">/ 01</span><h2 id="abstract-heading">Abstract</h2></div>
-        <p class="abstract-copy">Humanoid robots have demonstrated strong capabilities for interacting with static scenes across locomotion and manipulation, yet dynamic real-world interactions remain challenging. As a step toward fast-moving object interactions, we present an RL training pipeline that yields a unified whole-body controller for humanoid badminton, coordinating footwork and striking without motion priors or expert demonstrations. In badminton, locomotion and striking are tightly coupled, making the final hitting objective difficult to optimize directly due to sparse rewards and conflicting gradients. We address this with an annealed curriculum that first stabilizes learning through auxiliary locomotion objectives, then progressively removes them to focus optimization on the final hitting objective. For deployment, we use an Extended Kalman Filter (EKF) to estimate and predict shuttlecock trajectories for target striking, and also develop a prediction-free variant that removes the EKF and explicit prediction. We validate the framework in simulation and on hardware. In simulation, two robots sustain a rally of 21 consecutive hits. In real-world tests with both machine-fed shuttles and human-robot rallies, the robot achieves outgoing shuttle speeds up to 19.1 m/s. Moreover, the prediction-free variant attains comparable performance to the EKF-based policy. Overall, our approach enables dynamic yet precise goal striking in humanoid badminton and suggests a path toward more dynamics-critical whole-body interaction tasks.</p>
-      </div>
-    </section>
-    <section class="section" id="method" aria-labelledby="method-heading">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-index" aria-hidden="true">/ 02</span><h2 id="method-heading">Method</h2></div>
-        <figure class="method-figure"><img src="image/network.png" alt="System overview showing the training curriculum, humanoid badminton environment and deployment architecture" loading="lazy" decoding="async"></figure>
-      </div>
-    </section>
-    <section class="section" id="results" aria-labelledby="results-heading">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-index" aria-hidden="true">/ 03</span><h2 id="results-heading">Results</h2></div>
-        <div class="result-group">
-          <h3 class="group-title">Simulation Experiments</h3>
-          <article class="result-split">
-          <figure class="result-figure rally-figure"><img alt="Simulated humanoids on a reduced-size badminton court, with visualizations of prediction-free and target-known policies." class="result-image" decoding="async" height="999" loading="lazy" src="image/simulation_rally.webp" width="1129"/></figure>
-          <div class="result-copy"><h4>Multi-Rally Play in Simulation</h4><p>Two identical humanoids sustain up to <strong>21 consecutive returns</strong> on a reduced-size badminton court, demonstrating long-horizon repositioning, striking, and posture recovery. Panels (b) and (c) illustrate the prediction-free and target-known policies, respectively.</p></div>
-        </article>
-          <article class="result-wide">
-            <h4>Simulation Performance and Ablation Studies</h4>
-            <p>The full annealed curriculum achieves a <strong>94.0% hitting success rate</strong> with an effective racket speed of 4.52 m/s. Removing the initial footwork acquisition stage (S1) prevents successful hitting under the original training settings, while reducing the entropy coefficient recovers a success rate of 61.0%. The final refinement stage (S3) reduces joint acceleration, power consumption, and joint torque by 23.8%, 27.1%, and 13.8%, respectively. The prediction-free variant achieves a 73.0% success rate under moderately varying aerodynamic parameters.</p>
-            <div class="table-stack">
-              <figure class="table-panel metric-panel"><img alt="Definitions of the seven evaluation metrics for hitting performance and joint regularization." class="result-image" decoding="async" height="309" loading="lazy" src="image/evaluation_metrics.webp" width="836"/></figure>
-              <figure class="table-panel"><div class="table-scroll" role="region" aria-label="Simulation results table; scroll horizontally on narrow screens" tabindex="0"><img alt="Quantitative simulation results for the full method, curriculum ablations, and prediction-free variant." class="result-image" decoding="async" height="381" loading="lazy" src="image/simulation_results.webp" width="1481"/></div></figure>
+
+    <!-- Header block: title, authors, affiliation, buttons -->
+    <section class="hero">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <div class="columns is-centered">
+            <div class="column has-text-centered">
+
+              <h1 class="title is-1 publication-title">Humanoid Whole-Body Badminton via an Annealed Reinforcement Learning Curriculum</h1>
+
+              <div class="is-size-5 publication-authors">
+                <span class="author-block">Chenhao Liu</span>,
+                <span class="author-block">Leyun Jiang</span>,
+                <span class="author-block">Ningyuan Tian</span>,
+                <span class="author-block">Yibo Wang</span>,
+                <span class="author-block">Jincheng Fu</span>,
+                <span class="author-block">Kairan Yao</span>,
+                <span class="author-block">Xiaoyu Ren</span>
+              </div>
+
+              <div class="is-size-5 publication-authors" style="display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap;">
+                <span class="author-block">Phybot Technology Co., Ltd</span>
+                <img src="image/phybot_logo.png" alt="Phybot Logo" style="height:28px;vertical-align:middle;">
+              </div>
+
+              <!-- Conference presentations -->
+              <div class="conference-presentations">
+                <div class="conference-row">
+                  <div class="conference-logo">
+                    <img src="image/humanoids_logo.png" alt="IEEE-RAS Humanoids 2026 Logo">
+                  </div>
+                  <p>Accepted for presentation at the 25th IEEE-RAS International Conference on Humanoid Robots (Humanoids 2026).</p>
+                </div>
+                <div class="conference-row">
+                  <div class="conference-logo">
+                    <img src="image/iros_logo.png" alt="IROS 2026 Logo">
+                  </div>
+                  <div>
+                    <p>Invited talk at the IROS 2026 Workshop on Perception and Decision Making for Athletic Humanoid Robotics.</p>
+                    <div class="conference-links">
+                      <a href="https://iros-2026-athletic-humanoid.github.io/workshop/" target="_blank" rel="noopener noreferrer"><span class="icon is-small"><i class="fas fa-globe" aria-hidden="true"></i></span> Workshop Website</a>
+                      <a href="https://www.youtube.com/watch?v=p5jPYdBDdzg&amp;list=PLdoJdE0xog6Q" target="_blank" rel="noopener noreferrer"><span class="icon is-small"><i class="fab fa-youtube" aria-hidden="true"></i></span> Talk Video</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="publication-links" style="margin-top:0.75rem;">
+                <!-- arXiv button -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2511.11218" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+                <!-- GitHub button -->
+                <span class="link-block">
+                  <a href="https://humanoid-badminton.github.io/Humanoid-Whole-Body-Badminton-via-Multi-Stage-Reinforcement-Learning/" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code (coming soon)</span>
+                  </a>
+                </span>
+              </div>
+
             </div>
-          </article>
-        </div>
-        <div class="result-group">
-          <h3 class="group-title">Real-World Experiments</h3>
-          <article class="result-split">
-          <figure class="result-figure"><img alt="Racket position error at the scheduled hitting time across 71 swing trials per policy, comparing prediction-free and target-known policies." class="result-image" decoding="async" height="567" loading="lazy" src="image/swing_precision.webp" width="998"/></figure>
-          <div class="result-copy"><h4>Swinging Motion Precision</h4><p>In 71 swing trials per policy without shuttle contact, targets were sampled from generated shuttle trajectories. The target-known policy achieves a mean racket position error of <strong>2.46 cm</strong>, compared with <strong>6.71 cm</strong> for the prediction-free policy. Racket speeds at the scheduled hitting time are typically 5–8 m/s, demonstrating precise and dynamic racket control.</p></div>
-        </article>
-          <article class="result-split">
-          <figure class="result-figure"><img alt="Machine-fed shuttlecock evaluation setup and robot hitting poses at opposite boundaries of the interception region." class="result-image" decoding="async" height="1785" loading="lazy" src="image/real_world_hitting.webp" width="2048"/></figure>
-          <div class="result-copy"><h4>Real-World Shuttle Hitting</h4><p>In 46 machine-fed trials per policy, the target-known policy achieves <strong>91.3% valid returns</strong> (42/46) and a peak outgoing shuttle speed of <strong>19.1 m/s</strong>. The prediction-free policy achieves 71.7% valid returns (33/46) and a peak speed of 18.1 m/s. The images show the experimental setup and hitting postures at opposite boundaries of the tested interception region.</p></div>
-        </article>
+          </div>
         </div>
       </div>
     </section>
-    <section class="section section-soft" id="videos" aria-labelledby="videos-heading">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-index" aria-hidden="true">/ 04</span><h2 id="videos-heading">More Videos</h2></div>
-        <div class="video-grid">
-          <figure><div class="video-frame"><video autoplay muted loop playsinline controls preload="metadata"><source src="video/Target-known policy.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption>Target-known policy</figcaption></figure>
-          <figure><div class="video-frame"><video autoplay muted loop playsinline controls preload="metadata"><source src="video/Prediction-free policy.mp4" type="video/mp4">Your browser does not support the video tag.</video></div><figcaption>Prediction-free policy</figcaption></figure>
+
+    <!-- Teaser (现在放视频) -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Video</h2>
+          <div class="columns is-centered">
+            <div class="column is-10 has-text-centered">
+              <video controls playsinline preload="metadata" style="width:100%;border-radius:8px;">
+                <source src="video/demo.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-    <section class="section" id="bibtex" aria-labelledby="bibtex-heading">
-      <div class="wrap">
-        <div class="section-heading"><span class="section-index" aria-hidden="true">/ 05</span><h2 id="bibtex-heading">BibTeX</h2></div>
-        <div class="bib-card">
-          <div class="bib-toolbar"><span>BibTeX citation</span><button class="copy-button" id="copy-bibtex" type="button">Copy BibTeX</button></div>
-          <pre><code id="citation">@article{liu2025humanoid,
+
+    <!-- Abstract -->
+    <section class="section hero is-light">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>
+                Humanoid robots have demonstrated strong capabilities for interacting with static scenes across locomotion and manipulation, yet dynamic real-world interactions remain challenging. As a step toward fast-moving object interactions, we present an RL training pipeline that yields a unified whole-body controller for humanoid badminton, coordinating footwork and striking without motion priors or expert demonstrations. In badminton, locomotion and striking are tightly coupled, making the final hitting objective difficult to optimize directly due to sparse rewards and conflicting gradients. We address this with an annealed curriculum that first stabilizes learning through auxiliary locomotion objectives, then progressively removes them to focus optimization on the final hitting objective. For deployment, we use an Extended Kalman Filter (EKF) to estimate and predict shuttlecock trajectories for target striking, and also develop a prediction-free variant that removes the EKF and explicit prediction. We validate the framework in simulation and on hardware. In simulation, two robots sustain a rally of 21 consecutive hits. In real-world tests with both machine-fed shuttles and human-robot rallies, the robot achieves outgoing shuttle speeds up to 19.1 m/s. Moreover, the prediction-free variant attains comparable performance to the EKF-based policy. Overall, our approach enables dynamic yet precise goal striking in humanoid badminton and suggests a path toward more dynamics-critical whole-body interaction tasks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method / Network Architecture -->
+    <section class="hero is-small">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">Method</h2>
+          <div class="columns is-centered">
+            <div class="column is-10 has-text-centered">
+              <img src="image/network.png" alt="Network architecture diagram" style="border-radius:8px;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="section" aria-labelledby="results-heading">
+      <div class="container results-container">
+        <h2 id="results-heading" class="title is-3 has-text-centered">Results</h2>
+        <div class="results-group">
+          <h3 class="title is-4 has-text-centered">Simulation Experiments</h3>
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Multi-Rally Play in Simulation</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/simulation_rally.webp" alt="Simulated humanoids on a reduced-size badminton court, with visualizations of prediction-free and target-known policies." width="1156" height="999" loading="lazy" decoding="async">
+                <figcaption class="result-caption">Two identical humanoids sustain up to <strong>21 consecutive returns</strong> on a reduced-size badminton court, demonstrating long-horizon repositioning, striking, and posture recovery. Panels (b) and (c) illustrate the prediction-free and target-known policies, respectively.</figcaption>
+              </figure>
+            </article>
+
+            <article class="result-item is-wide">
+              <h4 class="title is-5 has-text-centered">Simulation Performance and Ablation Studies</h4>
+              <p class="result-caption" style="max-width:800px;margin:0 auto 1.5rem;">The full annealed curriculum achieves a <strong>94.0% hitting success rate</strong> with an effective racket speed of 4.52 m/s. Removing the initial footwork acquisition stage (S1) prevents successful hitting under the original training settings, while reducing the entropy coefficient recovers a success rate of 61.0%. The final refinement stage (S3) reduces joint acceleration, power consumption, and joint torque by 23.8%, 27.1%, and 13.8%, respectively. The prediction-free variant achieves a 73.0% success rate under moderately varying aerodynamic parameters.</p>
+              <figure class="result-figure" style="max-width:690px;margin:0 auto 1.5rem;">
+                <img class="result-image" src="image/evaluation_metrics.webp" alt="Definitions of the seven evaluation metrics for hitting performance and joint regularization." width="836" height="309" loading="lazy" decoding="async">
+              </figure>
+              <figure class="result-figure">
+                <div class="result-table-scroll" tabindex="0" role="region" aria-label="Simulation results table; scroll horizontally on narrow screens">
+                  <img class="result-image" src="image/simulation_results.webp" alt="Quantitative simulation results for the full method, curriculum ablations, and prediction-free variant." width="1481" height="381" loading="lazy" decoding="async">
+                </div>
+              </figure>
+            </article>
+        </div>
+        <div class="results-group">
+          <h3 class="title is-4 has-text-centered">Real-World Experiments</h3>
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Swinging Motion Precision</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/swing_precision.webp" alt="Racket position error at the scheduled hitting time across 71 swing trials per policy, comparing prediction-free and target-known policies." width="998" height="567" loading="lazy" decoding="async">
+                <figcaption class="result-caption">In 71 swing trials per policy without shuttle contact, targets were sampled from generated shuttle trajectories. The target-known policy achieves a mean racket position error of <strong>2.46 cm</strong>, compared with <strong>6.71 cm</strong> for the prediction-free policy. Racket speeds at the scheduled hitting time are typically 5–8 m/s, demonstrating precise and dynamic racket control.</figcaption>
+              </figure>
+            </article>
+
+            <article class="result-item">
+              <h4 class="title is-5 has-text-centered">Real-World Shuttle Hitting</h4>
+              <figure class="result-figure">
+                <img class="result-image" src="image/real_world_hitting.webp" alt="Machine-fed shuttlecock evaluation setup and robot hitting poses at opposite boundaries of the interception region." width="2048" height="1785" loading="lazy" decoding="async">
+                <figcaption class="result-caption">In 46 machine-fed trials per policy, the target-known policy achieves <strong>91.3% valid returns</strong> (42/46) and a peak outgoing shuttle speed of <strong>19.1 m/s</strong>. The prediction-free policy achieves 71.7% valid returns (33/46) and a peak speed of 18.1 m/s. The images show the experimental setup and hitting postures at opposite boundaries of the tested interception region.</figcaption>
+              </figure>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原“Video”区改为两个小视频 -->
+    <section class="hero is-small is-light">
+      <div class="hero-body">
+        <div class="container is-max-desktop">
+          <h2 class="title is-3 has-text-centered">More Videos</h2>
+          <div class="columns is-centered">
+            <div class="column is-5 has-text-centered">
+              <video controls playsinline preload="metadata" style="width:100%;border-radius:8px;">
+                <source src="video/Target-known policy.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-grey is-size-6" style="margin-top:6px;">Target-known policy</p>
+            </div>
+            <div class="column is-5 has-text-centered">
+              <video controls playsinline preload="metadata" style="width:100%;border-radius:8px;">
+                <source src="video/Prediction-free policy.mp4" type="video/mp4">
+              </video>
+              <p class="has-text-grey is-size-6" style="margin-top:6px;">Prediction-free policy</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX -->
+    <section class="section">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3 has-text-centered">BibTeX</h2>
+        <div class="content">
+          <pre style="font-size:0.9rem; background:#b4b4b4; padding:1rem; border-radius:8px; overflow-x:auto;"><code>@article{liu2025humanoid,
   title={Humanoid whole-body badminton via an annealed reinforcement learning curriculum},
   author={Liu, C and Jiang, L and Tian, N and Wang, Y and Fu, J and Yao, K and Ren, X},
   journal={arXiv preprint arXiv:2511.11218},
@@ -287,31 +299,10 @@ pre { margin: 0; padding: 20px; white-space: pre-wrap; overflow-wrap: anywhere; 
         </div>
       </div>
     </section>
+
   </main>
-  <footer class="footer"><div class="wrap"><span>Humanoid Badminton &middot; Phybot Technology Co., Ltd</span><a href="#top">Back to top &#8593;</a></div></footer>
-  <script>
-    (function () {
-      const button = document.getElementById('copy-bibtex');
-      const citation = document.getElementById('citation');
-      button.addEventListener('click', async function () {
-        try {
-          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(citation.textContent); }
-          else {
-            const field = document.createElement('textarea');
-            field.value = citation.textContent; field.style.position = 'fixed'; field.style.opacity = '0';
-            document.body.appendChild(field); field.select();
-            const copied = document.execCommand('copy'); field.remove();
-            if (!copied) throw new Error('Copy unavailable');
-          }
-          button.textContent = 'Copied!';
-        } catch (error) {
-          const range = document.createRange(); range.selectNodeContents(citation);
-          const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
-          button.textContent = 'Selected';
-        }
-        setTimeout(function () { button.textContent = 'Copy BibTeX'; }, 1800);
-      });
-    })();
-  </script>
+
+  <!-- Icons JS (keep look & feel) -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
 </body>
 </html>
